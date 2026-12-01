@@ -66,6 +66,9 @@ compatíveis por igualdade. Em `struct`, os campos são indexados com um
 literal inteiro a partir de zero, pela ordem de declaração. Vetores aceitam
 expressões de índice inteiro com verificação de limites. Atribuição e
 passagem de agregados usam cópia por valor.
+Vetores de `struct` e campos de `struct` cujo tipo seja outro `struct` são
+rejeitados pela análise semântica; os demais campos podem ser escalares ou
+vetores de tipos primitivos.
 
 ## Árvore de sintaxe abstrata
 

@@ -121,6 +121,13 @@ class MotorSemantico:
         for campo in no.campos:
             tipoCampo = self.resolverTipo(campo.tipo, campo.tamanho, campo)
 
+            if tipoCampo.ehStruct():
+                self.gerenciadorErros.registrar(
+                    campo,
+                    "Um struct não pode conter um campo de outro struct",
+                )
+                tipoCampo = TIPO_ERRO
+
             if campo.nome in tipoStruct.campos:
                 self.gerenciadorErros.registrar(
                     campo,
@@ -653,6 +660,12 @@ class MotorSemantico:
         if tamanho <= 0:
             self.gerenciadorErros.registrar(
                 no, f"O tamanho do vetor '{getattr(no, 'nome', '')}' deve ser maior que zero"
+            )
+            return TIPO_ERRO
+
+        if tipo.ehStruct():
+            self.gerenciadorErros.registrar(
+                no, f"Vetores de struct não são suportados ('{nomeTipo}[{tamanho}]')"
             )
             return TIPO_ERRO
 
